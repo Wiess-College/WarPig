@@ -53,7 +53,7 @@ UPPER_JOISTS = 'hatch'              # 'hatch': only the two hatch-side pieces at
 RIM_CROSS   = 'ends'                # 'ends': rim cross pieces at the nose and tail ribs only (nothing to sit on across the opening); 'all'
 LOWER_WEB   = 'vee'                 # 'vee'  : a 2" deck spine at x=0 and a V at every rib from the rail ends up to it; no joists, columns or web
                                     # 'pratt': joists over the rails, columns at the ribs + one diagonal per bay (a truss each side); 'columns'
-CHAMFER_Y   = [0.0, 24.0, 72.0, 96.0]   # upper chamfer stubs: the inner pair moved off the hatch-beam stations so those rail joints are plain T's
+CHAMFER_Y   = [0.0, 48.0, 96.0]   # upper chamfer stubs: the inner pair moved off the hatch-beam stations so those rail joints are plain T's
 SPINE       = False                 # chassis spine and centre joist/columns; False drops them (the deck ply spans 32" between the deck beams)
 SIDE_BRACING = 'skin'               # 'diagonals': one 1.5" diagonal per side bay (v4-v6); 'skin': the hard side panels as shear panels; 'none'
 CABLES      = ()                    # tension-only cable X's with turnbuckles: 'sides' (corner to corner across each side wall, the
@@ -61,7 +61,7 @@ CABLES      = ()                    # tension-only cable X's with turnbuckles: '
 CABLE_D     = 0.1875                # 7x19 galvanized aircraft cable diameter: 0.125, 0.1875 or 0.25
 HATCH    = (32.0, 64.0)             # upper-deck hatch between these ribs, X between the joists at +/-24
 JOIST_X  = 24.0
-L_NOSE, NOSE_W, NOSE_H, NOSE_ZC = 36.0, 30.0, 18.0, (Z_RIM + (-C)) / 2    # snout panel, centred on the octagon (z = 27.5)
+L_NOSE, NOSE_W, NOSE_H, NOSE_ZC = 30.0, 30.0, 18.0, (Z_RIM + (-C)) / 2    # snout panel, centred on the octagon (z = 27.5)
 L_TAIL, TAIL_W, TAIL_H, TAIL_ZC = (24.0, 48.0, 40.0, (Z_RIM + (-C)) / 2 + 6) if ENTRY == 'side' else (C, FLAT, Z_HI, Z_HI / 2)
 # tail panel: blunt and a little high with side entry. With tail entry it is a 55 x 55 flap (the door is in it), 20.5" behind the
 # body, so every tail face is a 45-degree cut: sides 45 in plan, top and bottom 45 in elevation, same as the octagon's chamfers.
@@ -295,8 +295,8 @@ def build(lift_caster=None, brake=False):
             if 'nose' in CABLES:   # two cables, same corners, no crossing node (they just pass each other)
                 F.chain([(-xb, y, 0.0), (xt, y, Z_HI)], 'cable'); F.chain([(xb, y, 0.0), (-xt, y, Z_HI)], 'cable')
             else:                  # tube X, continuous through the crossing at x = 0
-                F.chain([(-xb, y, 0.0), (0.0, y, xb), (xt, y, Z_HI)], 'xbrace_end')
-                F.chain([(xb, y, 0.0), (0.0, y, xb), (-xt, y, Z_HI)], 'xbrace_end')
+                F.chain([(-xb, y, 0.0), (0.0, y, Z_HI)], 'xbrace_end')
+                F.chain([(xb, y, 0.0), (0.0, y, Z_HI)], 'xbrace_end')
         if ENTRY == 'tail' and y == tail_rib:   # door jambs from the chassis to the upper deck beam; the beam is the header
             for sx in (-1, 1):
                 F.chain([(sx*DOOR_HALF, y, 0.0), (sx*DOOR_HALF, y, Z_HI)], 'door_jamb')
